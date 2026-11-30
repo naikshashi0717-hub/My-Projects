@@ -5,58 +5,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Weather's</title>
+    <link rel="stylesheet" href="weather.css">
 </head>
 
 <body>
 
     <div id="fullformat">
-        <header>
-            <div id="searchPage">
+        <header id="headercontainer">
 
-                <label for="searchinput">Search</label>
-                <input type="search" id="searchinput" name="searchBar" placeholder="Enter your city" required>
-                <button id="searchBtn">Search</button>
+            <div class="searchContainer" id="searchPage">
 
-                <a href="#" id="loginA">LOGIN</a>
-                <a href="#" id="registerA">REGISTER</a>
-
-                <div id="displayCountryInfoContainer">
-
-                    </div>
-
+                <label for="searchinput" class="sr-only">Country ISO2 or Name</label>
+                <input type="search" id="searchinput" name="searchBar" placeholder="Enter country ISO2 code" required>
+                <button class="button" id="searchBtn">Search</button>
             </div>
-
-
-            <div id="weatherSearchPage" style="display: none;">
-                <h2>Weather For You</h2>
-                <div>
-
-                    <span id="usernameheader"></span>
-                </div>
-
-
-                <div>
-                    <label for="weatherinput">Search</label>
-                    <input type="search" id="weatherinput" name="searchBar" placeholder="Enter Your City " required>
-                    <button id="weatherSearchBtn">Search</button>
-
-                    <button id="logoutBtn">Logout</button>
-
-                    <div id="displayWeatherContainer">
-
-                    </div>
-                    <div id="randomcitiesContainer">
-
-                    </div>
-                </div>
-
+            <div id="navcontainer">
+                <nav>
+                    <ul>
+                        <li><a class="nav-btn" href="#" id="loginA">LOGIN</a></li>
+                        <li><a class="nav-btn" href="#" id="registerA">REGISTER</a></li>
+                        <li><a class="nav-btn" href="#" id="apiA">API</a></li>
+                        <li><a class="nav-btn" href="#" id="feedbackA">FEEDBACK</a></li>
+                        <li><a class="nav-btn" href="#" id="contactA">CONTACT</a></li>
+                    </ul>
+                </nav>
             </div>
         </header>
 
+        <div id="displayCountryInfoContainer">
 
-        <div id="loginPage" style="display: none;">
+        </div>
+
+
+        <div class="weatherpage" id="weatherSearchPage" style="display: none;">
+            <h2 class="head-tag">Weather For You</h2>
+            <div>
+                <span id="usernameheader"></span>
+            </div>
+
+            <div>
+                <label for="weatherinput">Search</label>
+                <input type="search" id="weatherinput" name="searchBar" placeholder="Enter Your City " required>
+                <button id="weatherSearchBtn">Search</button>
+
+
+                <button id="logoutBtn">Logout</button>
+            </div>
+
+            <div id="displayWeatherContainer">
+
+            </div>
+            <div id="randomcitiesContainer">
+
+            </div>
+
+        </div>
+
+
+
+        <div class="loginform" id="loginPage" style="display: none;">
             <form action="">
-                <h2>login</h2>
+                <h2 class="head-tag">login</h2>
                 <label for="username">Username : </label>
                 <input type="text" id="username" name="username" placeholder="Username" required>
 
@@ -71,9 +80,9 @@
         </div>
 
 
-        <div id="registerPage" style="display: none;">
+        <div class="registerform" id="registerPage" style="display: none;">
             <form action="">
-                <h2>Register Page</h2>
+                <h2 class="head-tag">Register Page</h2>
                 <label for="regname">Username : </label>
                 <input type="text" id="regname" name="regname" placeholder="Username" required>
 

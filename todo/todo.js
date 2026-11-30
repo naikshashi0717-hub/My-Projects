@@ -47,7 +47,7 @@ function savedlocker() {
 function buildtaskonscreen(tasketext, datetext, timetext, arrayindex, isCompleted) {
     const newtododrow = document.createElement('div');
 
-    const compelteMessage = isCompleted ? `<p>Task completed</p>` : "";
+    const compelteMessage = isCompleted ? `<p>Task completed</p>` : "remaining task!";
     const textCapsule = document.createElement('div');
     textCapsule.innerHTML =
         `<p>${tasketext}</p>

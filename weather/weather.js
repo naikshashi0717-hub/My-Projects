@@ -28,6 +28,8 @@ const userNameDisplay = document.getElementById("usernameheader");
 const displayWeatherContainer = document.getElementById("displayWeatherContainer");
 const displayCountryInfoContainer = document.getElementById("displayCountryInfoContainer");
 const randomcitiesContainer = document.getElementById("randomcitiesContainer");
+const navcontainer = document.getElementById("navcontainer");
+const headrcontainer = document.getElementById("headercontainer");
 
 
 let isloggedIn = false;
@@ -39,15 +41,16 @@ const storedUserName = localStorage.getItem("LoggedInUserName");
 if (storedLoggedInUser) {
     isloggedIn = true;
     if (userNameDisplay && storedUserName) {
-        userNameDisplay.textContent = `welcome, ${storedUserName}`;
+        userNameDisplay.textContent = `${storedUserName}`;
     }
-    weatherSearchPage.style.display = "block";
+    weatherSearchPage.style.display = "flex";
     loginPage.style.display = "none";
     searchPage.style.display = "none";
     registerPage.style.display = "none";
+    headrcontainer.style.display = "none";
 } else {
     weatherSearchPage.style.display = "none";
-    searchPage.style.display = "block";
+    searchPage.style.display = "flex";
 }
 
 // WEATHER CODE
@@ -77,7 +80,12 @@ registerA.addEventListener('click', (event) => {
 
     regname.focus();
     searchPage.style.display = "none";
-    registerPage.style.display = "block";
+    registerPage.style.display = "flex";
+    displayCountryInfoContainer.style.display = "none"
+    displayWeatherContainer.style.display = "none"
+    randomcitiesContainer.style.display = "none"
+    loginPage.style.display = "none";
+    headrcontainer.style.display = "none"
 
 });
 
@@ -87,7 +95,12 @@ loginA.addEventListener('click', (event) => {
 
     username.focus();
     searchPage.style.display = "none";
-    loginPage.style.display = "block";
+    loginPage.style.display = "flex";
+    displayCountryInfoContainer.style.display = "none"
+    displayWeatherContainer.style.display = "none"
+    randomcitiesContainer.style.display = "none"
+    registerPage.style.display = "none"
+    headrcontainer.style.display = "none"
 });
 
 
@@ -121,7 +134,7 @@ registerBtn.addEventListener('click', (event) => {
     if (existingUserEmail) {
 
         registerPage.style.display = "none"
-        loginPage.style.display = "block"
+        loginPage.style.display = "flex"
         alert("account already exits!")
         return;
     }
@@ -141,7 +154,8 @@ registerBtn.addEventListener('click', (event) => {
     regname.value = ""
 
     registerPage.style.display = "none";
-    loginPage.style.display = "block";
+    loginPage.style.display = "flex";
+
 
     alert("Registered Succesfully!, Please login back to access");
 
@@ -183,7 +197,7 @@ loginBtn.addEventListener('click', (event) => {
         loginemail.setAttribute("placeholder", "Register the email!");
 
         loginPage.style.display = "none"
-        registerPage.style.display = "block"
+        registerPage.style.display = "flex"
 
         loginemail.focus();
         alert("register the email!")
@@ -196,7 +210,7 @@ loginBtn.addEventListener('click', (event) => {
         loginpassword.classList.add("Error-msg")
         loginpassword.setAttribute("placeholder", "Wrong password");
 
-        loginPage.style.display = "block";
+        loginPage.style.display = "flex";
         registerPage.style.display = "none";
 
         loginpassword.focus();
@@ -222,7 +236,11 @@ loginBtn.addEventListener('click', (event) => {
     isloggedIn = true;
 
     loginPage.style.display = "none";
-    weatherSearchPage.style.display = "block";
+    weatherSearchPage.style.display = "flex";
+    displayCountryInfoContainer.style.display = "none"; // [EDITED] Restore visibility when entering weather view
+    displayWeatherContainer.style.display = ""; // [EDITED] Restore visibility when entering weather view
+    randomcitiesContainer.style.display = ""; // [EDITED] Restore visibility when entering weather view
+
 
     weatherinput.focus();
 
@@ -239,8 +257,12 @@ logoutBtn.addEventListener('click', () => {
 
     alert("logging out!");
 
-    searchPage.style.display = "block";
+    headrcontainer.style.display = "flex";
+    searchPage.style.display = "flex";
     weatherSearchPage.style.display = "none";
+    displayCountryInfoContainer.style.display = ""; // [EDITED] Restore country info container after login/register
+    displayWeatherContainer.style.display = ""; // [EDITED] Restore weather container after login/register
+    randomcitiesContainer.style.display = ""; // [EDITED] Restore random cities container after login/register
 
     username.value = ""
     loginemail.value = ""
@@ -313,7 +335,6 @@ weatherSearchBtn.addEventListener('click', () => {
 
             console.log("weather data", weatherData);
 
-            displayWeatherContainer.innerHTML = "";
 
             let searchCard = document.createElement('div');
             searchCard.innerHTML = `
@@ -348,17 +369,17 @@ weatherSearchBtn.addEventListener('click', () => {
                         <p>Min Temp :${min_temp}°C</p>
                         <p>Weather Condition :${weatherCondition} </p>
                         `
-                    forecastcontainer.append(forecastcard);
+                    forecastcontainer.prependpend(forecastcard);
                 }
 
                 viewBtn.style.display = "none";
-                backBtn.style.display = "block"
+                backBtn.style.display = "flex"
 
             })
             backBtn.addEventListener('click', () => {
                 forecastcontainer.innerHTML = "";
                 backBtn.style.display = "none"
-                viewBtn.style.display = "block"
+                viewBtn.style.display = "flex"
             });
             searchCard.append(forecastcontainer);
             searchCard.append(viewBtn);
@@ -385,7 +406,7 @@ async function loadrandomcity() {
             "Dhanbad", "Amritsar", "Allahabad", "Howrah", "Gwalior",
             "Jabalpur", "Coimbatore", "Vijayawada", "Jodhpur", "Madurai",
             "Chandigarh", "Mysuru", "Gurugram", "Noida", "Mangaluru",
-            "Hubballi", "Panaji", "Shimla", "Dehradun", "Kochi"
+            "Hubballi", "Panaji", "Shimla", "Dehradun", "Kochi", "Kumta", "Siddapur"
         ];
 
         const randomcities = indianCitiesList[Math.floor(Math.random() * indianCitiesList.length)];
@@ -421,6 +442,7 @@ async function loadrandomcity() {
 
         if (!weatherResp.ok) {
             console.log("Error response in random city async function", weatherResp.status);
+            return;
         }
 
         const weatherData = await weatherResp.json();
@@ -453,6 +475,7 @@ async function loadrandomcity() {
         backBtn.style.display = "none"
 
         viewBtn.addEventListener('click', () => {
+            forecastContainer.innerHTML = "";
             for (let i = 0; i < 5; i++) {
                 let forecastcard = document.createElement('div');
                 const temp = weatherData.daily.temperature_2m_max[i]
@@ -473,11 +496,11 @@ async function loadrandomcity() {
                 forecastContainer.append(forecastcard);
             }
             viewBtn.style.display = "none"
-            backBtn.style.display = "block"
+            backBtn.style.display = "flex"
         });
         backBtn.addEventListener('click', () => {
             forecastContainer.innerHTML = "";
-            viewBtn.style.display = "block";
+            viewBtn.style.display = "flex";
             backBtn.style.display = "none";
         });
         fiveCityrandom.append(viewBtn)
@@ -530,7 +553,7 @@ searchBtn.addEventListener('click', () => {
                 c.name?.toUpperCase() === SearchInput);
 
             if (!matchData) {
-                throw new Error(`Error loaidng the data ${matchData}`);
+                throw new Error(`Error loaidng the data ${SearchInput}`);
 
             }
 
@@ -558,10 +581,10 @@ searchBtn.addEventListener('click', () => {
             let displayCountryInfo = document.createElement('div');
             for (const [label, value] of fields) {
                 const para = document.createElement('p')
-                para.innerHTML = `${label} : ${value ?? "N/A"}`
+                para.innerHTML += `${label} : ${value ?? "N/A"}`
                 displayCountryInfo.append(para);
             }
-            displayCountryInfoContainer.replaceChildren(displayCountryInfo)
+            displayCountryInfoContainer.prepend(displayCountryInfo)
 
         } catch (error) {
             console.log("Error loding link!");
